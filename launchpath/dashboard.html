@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - LaunchPath</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="registration-page">
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo"><span class="logo-icon">🚀</span>LaunchPath</a>
+                <div class="nav-links">
+                    <button class="ai-assist-btn" onclick="openAIAssistant()">
+                        <span>🤖</span> AI
+                    </button>
+                    <a href="#" id="reminderBadge" class="reminder-badge" style="display: none;">0</a>
+                    <a href="#" id="userNameDisplay"></a>
+                    <a href="#" onclick="logout()">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="video-bg-section" style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=80') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; background-attachment: fixed !important;">
+        <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h1>Welcome, <span id="welcomeName"></span>!</h1>
+                <p style="color: var(--gray);">Your personalized AI-powered career guidance dashboard</p>
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <button class="ai-assist-btn" onclick="openAIAssistant()">
+                    <span>🤖</span> AI Assistant
+                </button>
+                <a href="pages/user-panel.html" class="btn btn-secondary">My Profile</a>
+                <a href="result.html" class="btn btn-primary">View Results</a>
+            </div>
+        </div>
+
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" onclick="switchTab('skills', this)">Skill Development</button>
+            <button class="tab-btn" onclick="switchTab('internships', this)">Internships</button>
+            <button class="tab-btn" onclick="switchTab('news', this)">News</button>
+            <button class="tab-btn" onclick="switchTab('youtube', this)">YouTube Learning</button>
+            <button class="tab-btn" onclick="switchTab('library', this)">📚 Library</button>
+            <button class="tab-btn" onclick="switchTab('test', this)">🧪 Tests</button>
+        </div>
+
+        <div class="section-search-bar">
+            <input type="text" id="sectionSearch" class="section-search-input" placeholder="🔍 Search within this section..." onkeyup="searchInSection(this.value)">
+        </div>
+
+        <div class="dashboard-content active" id="skills">
+            <div class="dashboard-grid">
+                <div class="card dashboard-card">
+                    <h3><span>🎓</span> Learning Platforms</h3>
+                    <div id="skillPlatforms">
+                    </div>
+                </div>
+                <div class="card dashboard-card">
+                    <h3><span>📚</span> Recommended Courses</h3>
+                    <div id="recommendedCourses">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content" id="internships">
+            <div class="dashboard-grid">
+                <div class="card dashboard-card">
+                    <h3><span>💼</span> Internship Opportunities</h3>
+                    <div id="internshipList">
+                    </div>
+                </div>
+                <div class="card dashboard-card">
+                    <h3><span>🏢</span> Company Listings</h3>
+                    <div id="companyList">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content" id="news">
+            <div class="dashboard-grid">
+                <div class="card dashboard-card">
+                    <h3><span>📰</span> Latest Tech News</h3>
+                    <div id="techNews">
+                    </div>
+                </div>
+                <div class="card dashboard-card">
+                    <h3><span>🚀</span> Industry Trends</h3>
+                    <div id="industryTrends">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content" id="youtube">
+            <div class="dashboard-grid">
+                <div class="card dashboard-card">
+                    <h3><span>🎥</span> Tutorial Channels</h3>
+                    <div id="youtubeChannels">
+                    </div>
+                </div>
+                <div class="card dashboard-card">
+                    <h3><span>📺</span> Recommended Videos</h3>
+                    <div id="youtubeVideos">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content" id="library">
+            <div class="library-container" id="libraryContainer">
+            </div>
+        </div>
+
+        <div class="dashboard-content" id="test">
+            <div id="testContainer">
+            </div>
+        </div>
+    </div>
+
+    <div id="testModal" class="test-modal">
+        <div class="test-modal-content">
+            <div class="test-modal-header">
+                <h3>AI-Powered Test</h3>
+                <button class="test-close-btn" onclick="showTestModal(false)">×</button>
+            </div>
+            <div id="testContent">
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant Popup -->
+    <div id="aiPopup" class="ai-popup-overlay">
+        <div class="ai-popup-container">
+            <div class="ai-popup-header">
+                <span>🤖 AI Career Assistant</span>
+                <div class="ai-popup-actions">
+                    <button onclick="openAIChatPage()" class="ai-full-page-btn">Open Full Page →</button>
+                    <button onclick="closeAIAssistant()" class="ai-popup-close">×</button>
+                </div>
+            </div>
+            <div class="ai-popup-messages" id="aiPopupMessages">
+                <div class="ai-message ai">
+                    <div class="ai-message-content">Hello! I'm your AI career assistant. Ask me anything about careers, skills, or learning!</div>
+                </div>
+            </div>
+            <div class="ai-popup-input">
+                <input type="text" id="aiPopupInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter')sendAIPopupMessage()">
+                <button onclick="sendAIPopupMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Page -->
+    <div id="aiChatPage" class="ai-chat-page">
+        <div class="ai-chat-header">
+            <div class="container">
+                <nav>
+                    <a href="#" class="back-btn" onclick="closeAIChatPage()">← Back</a>
+                    <span class="ai-chat-logo">🤖 AI Career Assistant</span>
+                </nav>
+            </div>
+        </div>
+        <div class="ai-chat-container">
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="ai-message ai">
+                    <div class="ai-message-content">Hello! I'm your AI career assistant. Ask me anything about careers, skills, learning paths, internships, or job opportunities!</div>
+                    <div class="ai-message-time">LaunchPath AI</div>
+                </div>
+            </div>
+            <div class="ai-chat-input-area">
+                <input type="text" id="aiChatInput" placeholder="Ask your career question..." onkeypress="if(event.key==='Enter')sendAIChatMessage()">
+                <button onclick="sendAIChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

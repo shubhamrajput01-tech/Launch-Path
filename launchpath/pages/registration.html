@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - LaunchPath</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="registration-page">
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="logo"><span class="logo-icon">🚀</span>LaunchPath</a>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="video-bg-section" style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=80') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; background-attachment: fixed !important;">
+        <div class="container">
+            <div class="form-container">
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <span style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 16px; font-size: 28px; margin-bottom: 16px;">🎓</span>
+                </div>
+                <h2 class="section-title">Student Registration</h2>
+                <p class="section-subtitle">Fill in your details to get started with your career journey</p>
+                
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label>Full Name <span>*</span></label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                        <p class="error-message">Please enter your full name</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number <span>*</span></label>
+                        <input type="tel" class="form-control" id="mobile" placeholder="Enter 10-digit mobile number" maxlength="10" required>
+                        <p class="error-message">Mobile number must be exactly 10 digits</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address <span>*</span></label>
+                        <input type="email" class="form-control" id="email" placeholder="Enter your email address" required>
+                        <p class="error-message">Please enter a valid email address</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Course <span>*</span></label>
+                        <select class="form-control" id="course" required>
+                            <option value="">Select your course</option>
+                            <option value="B.Tech">B.Tech</option>
+                            <option value="M.Tech">M.Tech</option>
+                            <option value="B.Sc">B.Sc</option>
+                            <option value="M.Sc">M.Sc</option>
+                            <option value="BBA">BBA</option>
+                            <option value="MBA">MBA</option>
+                            <option value=" BCA">BCA</option>
+                            <option value="MCA">MCA</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <p class="error-message">Please select a course</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Branch / Specialization <span>*</span></label>
+                        <select class="form-control" id="branch" required>
+                            <option value="">Select branch</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Business">Business</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <p class="error-message">Please select a branch</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>College / University Name <span>*</span></label>
+                        <input type="text" class="form-control" id="college" placeholder="Enter your college name" required>
+                        <p class="error-message">Please enter your college name</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Year of Study <span>*</span></label>
+                        <select class="form-control" id="yearOfStudy" required>
+                            <option value="">Select year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                            <option value="Passed Out">Passed Out</option>
+                        </select>
+                        <p class="error-message">Please select your year of study</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Skills <span>*</span></label>
+                        <input type="text" class="form-control" id="skills" placeholder="e.g., HTML, CSS, Python, Java (comma separated)" required>
+                        <p class="error-message">Please enter your skills</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Area of Interest <span>*</span></label>
+                        <select class="form-control" id="interest" required>
+                            <option value="">Select interest</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Mobile Development">Mobile Development</option>
+                            <option value="Cloud Computing">Cloud Computing</option>
+                            <option value="Cybersecurity">Cybersecurity</option>
+                            <option value="DevOps">DevOps</option>
+                            <option value="Blockchain">Blockchain</option>
+                        </select>
+                        <p class="error-message">Please select your area of interest</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Resume <span>*</span></label>
+                        <div class="file-input-wrapper" onclick="document.getElementById('resume').click()">
+                            <input type="file" id="resume" accept=".pdf,.doc,.docx" style="display: none;">
+                            <p id="resumeLabel">Click to upload resume (PDF or DOC)</p>
+                        </div>
+                        <p class="error-message" id="resumeError">Please upload your resume</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Certificates (Optional)</label>
+                        <div class="file-input-wrapper" onclick="document.getElementById('certificates').click()">
+                            <input type="file" id="certificates" accept=".pdf,.jpg,.jpeg,.png" multiple style="display: none;">
+                            <p id="certLabel">Click to upload certificates (Optional)</p>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="navigateTo('../index.html')">Back</button>
+                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/registration.js"></script>
+</body>
+</html>

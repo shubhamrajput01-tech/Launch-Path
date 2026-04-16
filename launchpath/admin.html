@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - LaunchPath</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="registration-page">
+    <div class="video-bg-section" style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=80') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; background-attachment: fixed !important; min-height: 100vh;">
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo"><span>🚀</span> LaunchPath</div>
+            <div class="sidebar-menu">
+                <div class="menu-item active" onclick="switchAdminTab('dashboard')">
+                    <span>📊</span> Dashboard
+                </div>
+                <div class="menu-item" onclick="switchAdminTab('users')">
+                    <span>👥</span> All Users
+                </div>
+                <div class="menu-item" onclick="switchAdminTab('results')">
+                    <span>📝</span> Quiz Results
+                </div>
+                <div class="menu-item" onclick="switchAdminTab('questions')">
+                    <span>❓</span> Question Bank
+                </div>
+                <div class="menu-item" onclick="switchAdminTab('companies')">
+                    <span>🏢</span> Companies
+                </div>
+                <div class="menu-item" onclick="switchAdminTab('reviews')">
+                    <span>⭐</span> Reviews
+                </div>
+                <div class="menu-item" onclick="switchAdminTab('settings')">
+                    <span>⚙️</span> Settings
+                </div>
+                <div class="menu-item" onclick="localStorage.removeItem('admin_logged_in'); navigateTo('index.html')">
+                    <span>🚪</span> Logout
+                </div>
+                <div class="menu-item" onclick="navigateTo('index.html')">
+                    <span>🏠</span> Back to Home
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="admin-header">
+                <h1 id="adminTitle">Dashboard Overview</h1>
+                <div>
+                    <span style="color: var(--gray);">Admin Panel</span>
+                </div>
+            </div>
+
+            <div id="adminDashboard" class="admin-tab active">
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <p class="stat-value" id="totalUsers">0</p>
+                        <p class="stat-label">Total Users</p>
+                    </div>
+                    <div class="card stat-card">
+                        <p class="stat-value" id="totalTests">0</p>
+                        <p class="stat-label">Tests Completed</p>
+                    </div>
+                    <div class="card stat-card">
+                        <p class="stat-value" id="avgScore">0%</p>
+                        <p class="stat-label">Average Score</p>
+                    </div>
+                    <div class="card stat-card">
+                        <p class="stat-value" id="activeUsers">0</p>
+                        <p class="stat-label">Active This Week</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 16px;">Recent Registrations</h3>
+                    <div class="data-table">
+                        <table id="recentUsersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Course</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentUsersBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="userDetailModal" class="modal" style="display: none;">
+                <div class="modal-content" style="max-width: 600px; max-width: 700px;">
+                    <div class="modal-header">
+                        <h3>User Details</h3>
+                        <button onclick="closeUserDetailModal()" style="background: none; border: none; font-size: 28px; cursor: pointer; color: var(--gray);">&times;</button>
+                    </div>
+                    <div class="modal-body" id="userDetailContent">
+                    </div>
+                </div>
+            </div>
+
+            <div id="adminUsers" class="admin-tab">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                        <h3>All Registered Users</h3>
+                        <input type="text" class="form-control" placeholder="Search by name, email, course, skills or interest..." style="max-width: 400px;" onkeyup="searchUsers(this.value)">
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+                        <button class="btn btn-primary" onclick="loadAllUsers()" style="padding: 8px 16px;">Show All Users</button>
+                        <button class="btn btn-secondary" onclick="filterUsersBy('level', 'Beginner')" style="padding: 8px 16px;">Beginners</button>
+                        <button class="btn btn-secondary" onclick="filterUsersBy('level', 'Intermediate')" style="padding: 8px 16px;">Intermediate</button>
+                        <button class="btn btn-secondary" onclick="filterUsersBy('level', 'Advanced')" style="padding: 8px 16px;">Advanced</button>
+                    </div>
+                    <div class="users-stats-bar" id="usersStatsBar" style="display: flex; gap: 24px; margin-bottom: 20px; padding: 16px; background: linear-gradient(135deg, #f8fafc, #e2e8f0); border-radius: 12px;">
+                        <div><span id="totalUsersCount">0</span> Total Users</div>
+                        <div><span id="activeUsersCount">0</span> Active</div>
+                        <div><span id="beginnerUsersCount">0</span> Beginners</div>
+                        <div><span id="intermediateUsersCount">0</span> Intermediate</div>
+                        <div><span id="advancedUsersCount">0</span> Advanced</div>
+                    </div>
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Mobile</th>
+                                    <th>Course</th>
+                                    <th>Branch</th>
+                                    <th>Year</th>
+                                    <th>Skills</th>
+                                    <th>Interest</th>
+                                    <th>Level</th>
+                                    <th>Progress</th>
+                                    <th>Reg. Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allUsersBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="adminResults" class="admin-tab">
+                <div class="card">
+                    <h3 style="margin-bottom: 16px;">Quiz Results</h3>
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Score</th>
+                                    <th>Percentage</th>
+                                    <th>Level</th>
+                                    <th>Rank</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="adminQuestions" class="admin-tab">
+                <div class="card">
+                    <h3 style="margin-bottom: 16px;">Question Bank Management</h3>
+                    <button class="btn btn-primary" onclick="showAddQuestionForm()" style="margin-bottom: 16px;">+ Add New Question</button>
+                    <p style="color: var(--gray); margin-bottom: 24px;">Add quiz questions with options and mark the correct answer</p>
+                    
+                    <div id="addQuestionForm" style="display: none; background: var(--light); padding: 24px; border-radius: 12px; margin-bottom: 24px;">
+                        <h4 style="margin-bottom: 16px;">Add New Question</h4>
+                        
+                        <div class="form-group">
+                            <label>Add Question To</label>
+                            <select class="form-control" id="newQuestionType">
+                                <option value="quiz">Quiz Test</option>
+                                <option value="daily">Daily Test</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Select Category</label>
+                            <select class="form-control" id="newQuestionCategory">
+                                <option value="Web Development">Web Development</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                                <option value="Mobile Development">Mobile Development</option>
+                                <option value="Cloud Computing">Cloud Computing</option>
+                                <option value="Cybersecurity">Cybersecurity</option>
+                                <option value="DevOps">DevOps</option>
+                                <option value="Blockchain">Blockchain</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Select Difficulty</label>
+                            <select class="form-control" id="newQuestionDifficulty">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Question Text</label>
+                            <textarea class="form-control" id="newQuestionText" rows="3" placeholder="Enter your question here" style="width: 100%;"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Option A (Correct Answer)</label>
+                            <input type="text" class="form-control" id="newOptionA" placeholder="Enter option A (correct answer)">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Option B</label>
+                            <input type="text" class="form-control" id="newOptionB" placeholder="Enter option B">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Option C</label>
+                            <input type="text" class="form-control" id="newOptionC" placeholder="Enter option C">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Option D</label>
+                            <input type="text" class="form-control" id="newOptionD" placeholder="Enter option D">
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn btn-primary" onclick="addNewQuestion()">Save Question</button>
+                            <button class="btn btn-secondary" onclick="hideAddQuestionForm()">Cancel</button>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+                        <button class="btn" id="showQuizQuestionsBtn" onclick="showQuestionList('quiz')" style="background: var(--primary); color: white;">Quiz Questions</button>
+                        <button class="btn btn-secondary" id="showDailyQuestionsBtn" onclick="showQuestionList('daily')" style="background: var(--gray); color: white;">Daily Test Questions</button>
+                    </div>
+                    
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Question</th>
+                                    <th>Option A (Answer)</th>
+                                    <th>Option B</th>
+                                    <th>Option C</th>
+                                    <th>Option D</th>
+                                    <th>Category</th>
+                                    <th>Difficulty</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="questionsBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="adminCompanies" class="admin-tab">
+                <div class="card">
+                    <h3 style="margin-bottom: 16px;">Company Management</h3>
+                    <button class="btn btn-primary" onclick="showAddCompanyModal()" style="margin-bottom: 16px;">+ Add Company</button>
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Industry</th>
+                                    <th>Openings</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="companiesBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="adminReviews" class="admin-tab">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h3 style="margin: 0;">User Reviews</h3>
+                        <div class="stats-summary" style="display: flex; gap: 16px;">
+                            <div style="text-align: center;">
+                                <p class="stat-value" id="totalReviews" style="font-size: 1.5rem; color: var(--primary);">0</p>
+                                <p style="font-size: 0.85rem; color: var(--gray);">Total</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <p class="stat-value" id="avgRating" style="font-size: 1.5rem; color: var(--warning);">0</p>
+                                <p style="font-size: 0.85rem; color: var(--gray);">Avg Rating</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-cards" id="reviewsCards">
+                    </div>
+                </div>
+            </div>
+
+            <div id="adminSettings" class="admin-tab">
+                <div class="card">
+                    <h3 style="margin-bottom: 24px;">Platform Configuration & Timeframes</h3>
+                    
+                    <div class="timeframe-grid">
+                        <div class="timeframe-card" id="dailyTestCard">
+                            <div class="timeframe-header">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                <span>Daily Test</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="dailyTestToggle" checked onchange="toggleTimeframeSetting('dailyTest')">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="timeframe-body">
+                                <div class="timeframe-stat">
+                                    <label>Reset Every</label>
+                                    <div class="timeframe-input-group">
+                                        <input type="number" class="form-control" id="dailyTestReset" value="24">
+                                        <span>hours</span>
+                                    </div>
+                                </div>
+                                <div class="timeframe-stat">
+                                    <label>Max Per Day</label>
+                                    <div class="timeframe-input-group">
+                                        <input type="number" class="form-control" id="maxDailyTests" value="3">
+                                        <span>tests</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeframe-card" id="skillTestCard">
+                            <div class="timeframe-header">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                <span>Skill Test</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="skillTestToggle" checked onchange="toggleTimeframeSetting('skillTest')">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="timeframe-body">
+                                <div class="timeframe-stat">
+                                    <label>Courses Required</label>
+                                    <div class="timeframe-input-group">
+                                        <input type="number" class="form-control" id="minCoursesForSkillTest" value="3">
+                                        <span>courses</span>
+                                    </div>
+                                </div>
+                                <div class="timeframe-stat">
+                                    <label>Status</label>
+                                    <div class="status-badge completed">Ready</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeframe-card" id="quizConfigCard">
+                            <div class="timeframe-header">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                                <span>Quiz Config</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="quizDetectionToggle" checked onchange="toggleTimeframeSetting('quizDetection')">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="timeframe-body">
+                                <div class="timeframe-stat">
+                                    <label>Duration</label>
+                                    <div class="timeframe-input-group">
+                                        <input type="number" class="form-control" id="quizDuration" value="20">
+                                        <span>min</span>
+                                    </div>
+                                </div>
+                                <div class="timeframe-stat">
+                                    <label>Questions</label>
+                                    <div class="timeframe-input-group">
+                                        <input type="number" class="form-control" id="totalQuestions" value="20">
+                                        <span>Q</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeframe-card" id="libraryCard">
+                            <div class="timeframe-header">
+                                <i class="fa-solid fa-book"></i>
+                                <span>Library</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked onchange="toggleTimeframeSetting('library')">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="timeframe-body">
+                                <div class="timeframe-stat">
+                                    <label>Resources</label>
+                                    <input type="number" class="form-control" id="totalResources" value="50" disabled>
+                                </div>
+                                <div class="timeframe-stat">
+                                    <label>Categories</label>
+                                    <input type="number" class="form-control" id="totalCategories" value="8" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin: 32px 0 16px; color: var(--primary);">Anti-Cheat Settings</h4>
+                    <div class="anti-cheat-grid">
+                        <div class="anti-cheat-item">
+                            <span>Tab Switching Detection</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="tabDetection" checked onchange="toggleTimeframeSetting('tabDetection')">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="anti-cheat-item">
+                            <span>Auto-Submit on Switch</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="autoSubmit" checked onchange="toggleTimeframeSetting('autoSubmit')">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="saveAdminSettings()" style="margin-top: 24px; width: 100%; padding: 16px;">
+                        <i class="fa-solid fa-save"></i> Save All Settings
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const isAdmin = localStorage.getItem('admin_logged_in');
+            if (!isAdmin) {
+                alert('Access denied! Please login as admin first.');
+                navigateTo('login.html');
+            }
+        });
+    </script>
+    <script src="js/admin.js"></script>
+    </div>
+    </div>
+</body>
+</html>
+</html>

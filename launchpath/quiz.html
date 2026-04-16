@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligence Test - LaunchPath</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="registration-page">
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo"><span class="logo-icon">🚀</span>LaunchPath</a>
+                <div class="nav-links">
+                    <span id="userNameDisplay"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="video-bg-section" style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=80') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; background-attachment: fixed !important;">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div>
+                        <h2>Intelligence Test</h2>
+                        <p style="color: var(--gray);">Answer all questions to get your personalized results</p>
+                    </div>
+                    <div class="quiz-timer" id="timer">
+                        <span>⏱️</span>
+                        <span id="timerDisplay">20:00</span>
+                    </div>
+                </div>
+
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="progressBar" style="width: 0%;"></div>
+                </div>
+
+                <div id="quizContent">
+                    <div class="quiz-question">
+                        <p class="question-number" id="questionNumber">Question 1 of 20</p>
+                        <p class="question-text" id="questionText">Loading question...</p>
+                    </div>
+
+                    <div class="quiz-options" id="quizOptions">
+                    </div>
+                </div>
+
+                <div class="form-actions" style="margin-top: 32px;">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Previous</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+                    <button class="btn btn-success" id="submitBtn" onclick="submitQuiz()" style="display: none;">Submit Test</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script src="js/auto-ai.js"></script>
+    <script src="js/ai-quiz.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+</html>
